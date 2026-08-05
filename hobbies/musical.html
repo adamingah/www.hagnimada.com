@@ -4,6 +4,79 @@ title: musical — hagnimada
 description: Instruments I've played.
 permalink: /hobbies/musical/
 ---
-<p>Coming soon.</p>
+<div class="post-body">
+
+<ul class="instrument-list">
+  <li class="instrument-item">
+    <span class="instrument-label">Recorder</span>
+    <div class="instrument-body">
+      <p>Something I learned in Elementary school. Haven't played since. I'm sure my mom wasn't happy when I brought one of these home.</p>
+    </div>
+  </li>
+  <li class="instrument-item">
+    <span class="instrument-label">Trombone</span>
+    <div class="instrument-body">
+      <p>I had a friend in Elementary school convince me to join the band in middle school. Definitely one of the
+        earliest instances of peer pressure haha. I played for three years and honestly was the best in my section. I 
+        stopped playing after Middle School because of the reputation band kids had in High School. I forever wish I'd 
+        chosen sax instead and joined jazz band in high school.
+      </p>
+    </div>
+  </li>
+  <li class="instrument-item">
+    <span class="instrument-label">Piano</span>
+    <div class="instrument-body">
+      <p>When I moved to Seattle I bought a used Donner DDP-80 on Facebook Marketplace. I'd always wanted to learn piano
+        and now was my chance. I'd played for a week and then the piano collected dust ever since. I sold it for cash.
+      </p>
+    </div>
+  </li>
+  <li class="instrument-item">
+    <span class="instrument-label">Guitar</span>
+    <div class="instrument-body">
+      <p>After learning I hadn't been selected for an internship and that the reality of working an underemployed job
+        for the summer settled in, I decided to learn guitar. I am currently learning this instrument and have been 
+        having fun. This has always seemed like a working class instrument compared to the piano. Does that make sense?
+        The guitar I'm learning on is a Left-Handed Squire Telecaster. I'm wanting to build a left handed strat/partscaster 
+        and then eventually aquire a really nice jag or jazzmaster.
+      </p>
+    </div>
+  </li>
+</ul>
+
+</div>
 
 <p><a href="{{ '/hobbies/' | relative_url }}">← back to hobbies</a></p>
+
+<style>
+  .instrument-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .instrument-item {
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .instrument-item:first-child { border-top: 1px solid var(--color-border); }
+  .instrument-label { font-weight: bold; }
+  .instrument-label::before { content: "▶ "; }
+  .instrument-item.open .instrument-label::before { content: "▼ "; }
+  .instrument-body {
+    display: none;
+    margin: 0.4rem 0 0.2rem;
+    padding: 0 0 0 1.2rem;
+  }
+  .instrument-item.open > .instrument-body { display: block; }
+  .instrument-body p { margin: 0; }
+</style>
+
+<script>
+  document.querySelectorAll('.instrument-item').forEach(function (el) {
+    el.addEventListener('click', function () {
+      el.classList.toggle('open');
+    });
+  });
+</script>

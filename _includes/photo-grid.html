@@ -1,0 +1,39 @@
+{%- comment -%}
+Renders a masonry-style photo grid.
+
+Usage:
+  {% include photo-grid.html photos=site.data.polaroids %}
+
+Each entry in the data file should have:
+  - file:   URL path to the image, e.g. /assets/img/polaroids/foo.jpg
+  - width:  natural pixel width (used to reserve aspect ratio)
+  - height: natural pixel height
+  - color:  average color as hex, e.g. "#7a7e81" (placeholder before load)
+  - alt:    optional alt text
+  - caption: optional caption shown under the photo
+
+The scripts/photo_meta.rb tool generates width/height/color automatically.
+{%- endcomment -%}
+
+{%- if include.photos and include.photos.size > 0 -%}
+<div class="photo-grid">
+  {%- for p in include.photos -%}
+    <figure class="photo">
+      <div class="photo-wrap" style="background-color: {{ p.color | default: '#cccccc' }}; aspect-ratio: {{ p.width | default: 4 }} / {{ p.height | default: 3 }};">
+        <img
+          src="{{ p.file | relative_url }}"
+          alt="{{ p.alt | default: '' }}"
+          loading="lazy"
+          decoding="async"
+          onload="this.classList.add('loaded')"
+        >
+      </div>
+      {%- if p.caption %}
+      <figcaption>{{ p.caption }}</figcaption>
+      {%- endif %}
+    </figure>
+  {%- endfor %}
+</div>
+{%- else -%}
+<p><em>No photos yet.</em></p>
+{%- endif -%}

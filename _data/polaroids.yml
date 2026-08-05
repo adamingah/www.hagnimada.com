@@ -1,0 +1,5 @@
+# Photos shown on /polaroids/. Auto-generate this file with:
+#   ruby scripts/photo_meta.rb assets/img/polaroids > _data/polaroids.yml
+# Or add entries by hand — each needs file, width, height, color (hex);
+# alt and caption are optional.
+[]

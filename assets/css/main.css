@@ -197,6 +197,44 @@ a:focus-visible {
   border-radius: 3px;
 }
 
+/* ---------- Photo grid ---------- */
+/*
+  CSS-columns masonry. Each figure has an aspect-ratio reserved before its
+  image loads (no layout shift), and the wrapper's background-color matches
+  the photo's dominant color (no gray flash). See _includes/photo-grid.html.
+*/
+.photo-grid {
+  column-count: 3;
+  column-gap: 0.5rem;
+  margin: var(--space) 0 var(--space-lg);
+}
+@media (max-width: 700px) { .photo-grid { column-count: 2; } }
+@media (max-width: 400px) { .photo-grid { column-count: 1; } }
+
+.photo-grid .photo {
+  break-inside: avoid;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+.photo-grid .photo-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.photo-grid img.loaded { opacity: 1; }
+.photo-grid figcaption {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0.25rem 0 0;
+}
+
 /* ---------- Mobile tweaks ---------- */
 @media (max-width: 600px) {
   body {
