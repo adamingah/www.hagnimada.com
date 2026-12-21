@@ -34,7 +34,10 @@ permalink: /id-photos/
     <figcaption>2023 · Costco</figcaption>
   </figure>
   <figure>
-    <img loading="lazy" decoding="async" src="{{ '/assets/img/washington_drivers_license.png' | relative_url }}" alt="Washington Driver's License">
+    <div class="id-pair">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/washington-id-1.png' | relative_url }}" alt="Washington Driver's License, scan 1">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/washington-id-2.png' | relative_url }}" alt="Washington Driver's License, scan 2">
+    </div>
     <figcaption>2025 · Washington Driver's License</figcaption>
   </figure>
 </div>
@@ -52,10 +55,11 @@ permalink: /id-photos/
   .id-grid figure {
     margin: 0;
     text-align: center;
+    width: 100%;
+    max-width: 500px;
   }
   .id-grid img {
     width: 100%;
-    max-width: 500px;
     height: auto;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
   }
@@ -63,5 +67,20 @@ permalink: /id-photos/
     margin-top: 0.4rem;
     font-size: 0.9em;
     color: var(--color-muted);
+  }
+
+  .id-pair {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+  }
+  .id-grid .id-pair img {
+    flex: 1 1 180px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
   }
 </style>
