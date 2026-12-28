@@ -235,6 +235,18 @@ a:focus-visible {
   margin: 0.25rem 0 0;
 }
 
+/* ---------- Small screens ---------- */
+@media (max-width: 1024px) {
+  /* Center previews on the screen. Attached to a word near the right edge,
+     they stick out and make the whole page scroll sideways. */
+  .hover-image-text { position: static; }
+  .hover-image {
+    top: auto;
+    right: 0;
+    margin: 1.6em auto 0;
+  }
+}
+
 /* ---------- Mobile tweaks ---------- */
 @media (max-width: 600px) {
   body {
